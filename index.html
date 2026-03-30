@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVI GmbH Hamburg — Photovoltaik · Innovation · Investition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:         #FFFFFF;
+            --bg-warm:    #F8F5F0;
+            --bg-green:   #1A3527;
+            --bg-green2:  #243F31;
+            --green:      #1A3527;
+            --green-lt:   #EAF0EC;
+            --amber:      #C07B0A;
+            --amber-lt:   #FDF4E6;
+            --amber-btn:  #D4900F;
+            --text:       #1A1814;
+            --text-mid:   #6B7066;
+            --text-faint: #A8A49E;
+            --border:     #E4DFD6;
+            --border-dark:#2E4A39;
+            --radius:     6px;
+            --shadow:     0 2px 16px rgba(26,53,39,0.10);
+            --shadow-lg:  0 8px 40px rgba(26,53,39,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            font-size: 16px;
+        }
+
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .container-sm { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+
+        /* ── TYPOGRAPHY ─────────────────────── */
+        .display {
+            font-family: 'Fraunces', serif;
+            font-optical-sizing: auto;
+        }
+
+        .label-sm {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--amber);
+        }
+
+        /* ── BUTTONS ─────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--amber-btn);
+            color: #fff;
+            padding: 14px 28px;
+            box-shadow: 0 2px 8px rgba(192,123,10,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #B8700A;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(192,123,10,0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--green);
+            padding: 13px 24px;
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--green);
+            background: var(--green-lt);
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--green);
+            padding: 14px 28px;
+        }
+
+        .btn-white:hover {
+            background: var(--bg-warm);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #fff;
+            padding: 13px 24px;
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(255,255,255,0.7);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .btn-arrow::after { content: ' →'; }
+
+        /* ── NAV ─────────────────────────────── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 32px;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            color: var(--green);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--amber);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-mid);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .nav-phone-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--green-lt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* ── HERO ─────────────────────────────── */
+        .hero {
+            background: var(--bg-warm);
+            padding: 80px 0 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle organic background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(192,123,10,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-lt);
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 99px;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--amber);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-size: clamp(44px, 5.5vw, 72px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--green);
+        }
+
+        .hero-sub {
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--text-mid);
+            max-width: 480px;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-mid);
+        }
+
+        .trust-icon {
+            color: var(--green);
+            font-size: 15px;
+        }
+
+        /* Hero form card */
+        .hero-form-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 36px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            top: -20px;
+        }
+
+        .form-card-title {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 22px;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .form-card-sub {
+            font-size: 14px;
+            color: var(--text-mid);
+            margin-bottom: 24px;
+        }
+
+        .form-row { margin-bottom: 14px; }
+
+        .form-row label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-mid);
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 100%;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 11px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            background: var(--bg);
+            outline: none;
+            transition: border-color 0.2s;
+            appearance: none;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus,
+        .form-row textarea:focus {
+            border-color: var(--green);
+        }
+
+        .form-row textarea { height: 80px; resize: none; }
+
+        .form-submit {
+            width: 100%;
+            font-size: 16px;
+            padding: 16px;
+            border-radius: var(--radius);
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-faint);
+            margin-top: 10px;
+        }
+
+        /* Hero image strip */
+        .hero-strip {
+            grid-column: 1 / -1;
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .strip-item {
+            padding: 24px 32px;
+            border-right: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .strip-item:last-child { border-right: none; }
+
+        .strip-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green-lt);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .strip-text-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .strip-text-sub {
+            font-size: 13px;
+            color: var(--text-mid);
+            margin-top: 1px;
+        }
+
+        /* ── CERT BAR ─────────────────────────── */
+        .cert-bar {
+            background: var(--green);
+            padding: 20px 0;
+        }
+
+        .cert-bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .cert-items {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.85);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .cert-check {
+            width: 22px;
+            height: 22px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        /* ── LEISTUNGEN ───────────────────────── */
+        .services {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-header h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: clamp(36px, 4vw, 52px);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            color: var(--text);
+            margin-top: 10px;
+        }
+
+        .section-header p {
+            margin-top: 16px;
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--text-mid);
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .service-item {
+            background: #fff;
+            padding: 36px 32px;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .service-item:hover {
+            background: var(--bg-warm);
+        }
+
+        .service-num {
+            font-family: 'Fraunces', serif;
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--text-faint);
+            margin-bottom: 20px;
+        }
+
+        .service-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .service-name {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 20px;
+            letter-spacing: -0.3px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .service-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: var(--amber-lt);
+            color: var(--amber);
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .service-desc {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .service-link:hover { gap: 8px; }
+
+        .services-cta {
+            text-align: center;
+            margin-top: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        /* ── INTRO QUOTE ──────────────────────── */
+        .intro {
+            padding: 80px 0;
+            background: var(--bg-warm);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .intro-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .intro blockquote {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(24px, 3vw, 36px);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .intro blockquote em {
+            font-style: normal;
+            color: var(--green);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: var(--amber);
+            text-decoration-thickness: 2px;
+        }
+
+        .intro-content h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 28px;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .intro-content p {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        /* ── PVT TECHNOLOGIE ──────────────────── */
+        .pvt {
+            padding: 100px 0;
+        }
+
+        .pvt-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .pvt h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .pvt p {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .pvt-benefits {
+            list-style: none;
+            margin: 24px 0 32px;
+        }
+
+        .pvt-benefits li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+        }
+
+        .pvt-benefits li:first-child { border-top: 1px solid var(--border); }
+
+        .pvt-check {
+            width: 20px;
+            height: 20px;
+            background: var(--green-lt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--green);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* PVT Visual */
+        .pvt-visual {
+            background: var(--bg-warm);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        /* ── PROZESS ──────────────────────────── */
+        .process {
+            padding: 100px 0;
+            background: var(--bg-green);
+        }
+
+        .process .section-header h2 { color: #fff; }
+        .process .section-header p { color: rgba(255,255,255,0.6); }
+        .process .label-sm { color: rgba(255,255,255,0.5); }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            margin-top: 56px;
+            position: relative;
+        }
+
+        /* Connecting line */
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: calc(10% + 16px);
+            right: calc(10% + 16px);
+            height: 1px;
+            background: var(--border-dark);
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 16px;
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            background: var(--bg-green2);
+            border: 2px solid var(--border-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: rgba(255,255,255,0.5);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .process-step:hover .step-num {
+            background: var(--amber-btn);
+            border-color: var(--amber-btn);
+            color: #fff;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.5;
+        }
+
+        .process-cta {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* ── WARUM PVI ────────────────────────── */
+        .why {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .why-inner {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .why-left h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: clamp(32px, 3.5vw, 48px);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .why-left p {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .why-right {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .why-item {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 24px;
+            align-items: start;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .why-item:first-child { border-top: 1px solid var(--border); }
+
+        .why-num {
+            font-family: 'Fraunces', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--green-lt);
+            line-height: 1;
+            padding-top: 4px;
+        }
+
+        .why-item h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 20px;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .why-item p {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.65;
+        }
+
+        /* ── FAQ ──────────────────────────────── */
+        .faq {
+            padding: 100px 0;
+            background: var(--bg-warm);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .faq-left h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: clamp(32px, 3.5vw, 44px);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .faq-left p {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .faq-list { list-style: none; }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-item:first-child { border-top: 1px solid var(--border); }
+
+        .faq-q {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: none;
+            border: none;
+            padding: 22px 0;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--green-lt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--green);
+            flex-shrink: 0;
+            transition: transform 0.3s, background 0.2s;
+            line-height: 1;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: var(--green);
+            color: #fff;
+        }
+
+        .faq-a {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.7;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding-bottom: 0;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 300px;
+            padding-bottom: 20px;
+        }
+
+        /* ── CTA STRIP ────────────────────────── */
+        .cta-strip {
+            padding: 100px 0;
+            background: var(--amber-btn);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-strip::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .cta-strip-inner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .cta-strip h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: clamp(32px, 4vw, 52px);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .cta-strip p {
+            font-size: 17px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.8);
+            max-width: 480px;
+        }
+
+        .cta-strip-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: stretch;
+            flex-shrink: 0;
+            min-width: 240px;
+        }
+
+        /* ── UNTERNEHMEN ──────────────────────── */
+        .company {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .company-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .company h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: clamp(32px, 3.5vw, 44px);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .company p {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .register-table {
+            margin-top: 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .reg-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reg-row:last-child { border-bottom: none; }
+
+        .reg-k {
+            padding: 12px 16px;
+            background: var(--bg-warm);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-mid);
+            text-transform: uppercase;
+            border-right: 1px solid var(--border);
+        }
+
+        .reg-v {
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .reg-v a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Team */
+        .team-list { list-style: none; }
+
+        .team-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .team-item:first-child { border-top: 1px solid var(--border); }
+
+        .team-avatar {
+            width: 52px;
+            height: 52px;
+            background: var(--green-lt);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--green);
+            flex-shrink: 0;
+        }
+
+        .team-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .team-role {
+            font-size: 13px;
+            color: var(--text-mid);
+            margin-top: 2px;
+        }
+
+        /* ── KONTAKT ──────────────────────────── */
+        .contact {
+            padding: 100px 0;
+            background: var(--bg-warm);
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: clamp(32px, 3.5vw, 44px);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .contact-intro {
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .contact-data {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--green-lt);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-row-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 2px;
+        }
+
+        .contact-row-val {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .contact-row-val a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        /* Contact form */
+        .contact-form-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form-title {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 22px;
+            margin-bottom: 24px;
+        }
+
+        /* ── FOOTER ───────────────────────────── */
+        footer {
+            background: var(--green);
+            padding: 60px 0 40px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-dark);
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .footer-logo span { color: var(--amber); }
+
+        .footer-tagline {
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .footer-contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .footer-contact-link:hover { color: #fff; }
+
+        .footer-col-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: #fff; }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ── ANIMATIONS ───────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── RESPONSIVE ───────────────────────── */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-form-card { top: 0; }
+            .hero-strip { grid-template-columns: 1fr 1fr; }
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .intro-inner,
+            .pvt-inner,
+            .why-inner,
+            .faq-grid,
+            .company-inner,
+            .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+            .process-steps { grid-template-columns: 1fr 1fr; }
+            .process-steps::before { display: none; }
+            .cta-strip-inner { grid-template-columns: 1fr; gap: 32px; }
+            .footer-top { grid-template-columns: 1fr; gap: 40px; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 0 20px; }
+            .hero-strip { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .cert-items { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ───────────────────────────── -->
+<nav>
+    <div class="container">
+        <div class="nav-inner">
+            <a href="#" class="logo">PVI<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#leistungen">Leistungen</a></li>
+                <li><a href="#technologie">Technologie</a></li>
+                <li><a href="#prozess">Ablauf</a></li>
+                <li><a href="#unternehmen">Unternehmen</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="tel:+4940210919090" class="nav-phone">
+                    <span class="nav-phone-icon">📞</span>
+                    040 21 09 19 09-0
+                </a>
+                <a href="#kontakt" class="btn btn-primary" style="font-size:14px;padding:10px 20px;">Beratung anfragen</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────── -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <!-- Left: Content -->
+            <div>
+                <div class="hero-eyebrow">
+                    <span class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        DGS-zertifiziert · Hamburg
+                    </span>
+                </div>
+                <h1>
+                    Solar<em>energie.</em><br>
+                    Einfach.<br>
+                    Ganzheitlich.
+                </h1>
+                <p class="hero-sub">
+                    Von der Planung bis zum laufenden Betrieb — PVI GmbH installiert
+                    Photovoltaik-Systeme für Eigenheime, Mehrfamilienhäuser und Gewerbe.
+                    Persönliche Beratung, alles aus einer Hand.
+                </p>
+                <div class="hero-trust">
+                    <span class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        Kostenlose Erstberatung
+                    </span>
+                    <span class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        Förderanträge inklusive
+                    </span>
+                    <span class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        MID & ENW 20 zertifiziert
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="hero-form-card reveal">
+                <div class="form-card-title">Kostenloses Erstgespräch</div>
+                <div class="form-card-sub">Unverbindlich — wir melden uns innerhalb von 24h.</div>
+                <form onsubmit="return false;">
+                    <div class="form-row">
+                        <label>Ihr Name</label>
+                        <input type="text" placeholder="Max Mustermann">
+                    </div>
+                    <div class="form-row">
+                        <label>Telefon</label>
+                        <input type="tel" placeholder="040 …">
+                    </div>
+                    <div class="form-row">
+                        <label>Ich interessiere mich für</label>
+                        <select>
+                            <option>PV-Anlage (Privat)</option>
+                            <option>PV-Anlage (Gewerbe)</option>
+                            <option>PVT-Hybrid (Strom + Wärme)</option>
+                            <option>Mieterstrom</option>
+                            <option>Wallbox / E-Mobilität</option>
+                            <option>Smart Meter</option>
+                            <option>Förderberatung</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-arrow form-submit">
+                        Jetzt anfragen
+                    </button>
+                </form>
+                <p class="form-note">🔒 Ihre Daten werden nicht weitergegeben.</p>
+            </div>
+        </div>
+
+        <!-- Strip below hero -->
+        <div class="hero-strip">
+            <div class="strip-item">
+                <div class="strip-icon">☀️</div>
+                <div>
+                    <div class="strip-text-title">6 Leistungsbereiche</div>
+                    <div class="strip-text-sub">Vollständiges Solarsystem aus einer Hand</div>
+                </div>
+            </div>
+            <div class="strip-item">
+                <div class="strip-icon">🏙️</div>
+                <div>
+                    <div class="strip-text-title">Hamburg & Region</div>
+                    <div class="strip-text-sub">Lokaler Partner mit persönlicher Betreuung</div>
+                </div>
+            </div>
+            <div class="strip-item">
+                <div class="strip-icon">📋</div>
+                <div>
+                    <div class="strip-text-title">Förderung inklusive</div>
+                    <div class="strip-text-sub">KfW, BAFA und BEG — komplett begleitet</div>
+                </div>
+            </div>
+            <div class="strip-item">
+                <div class="strip-icon">🔬</div>
+                <div>
+                    <div class="strip-text-title">Eigenes Prüflabor</div>
+                    <div class="strip-text-sub">ENW 20 akkreditiert, MID-zertifiziert</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CERT BAR ──────────────────────────────── -->
+<div class="cert-bar">
+    <div class="container">
+        <div class="cert-bar-inner">
+            <div class="cert-items">
+                <div class="cert-item">
+                    <div class="cert-check">✓</div>
+                    DGS-Zertifizierung
+                </div>
+                <div class="cert-item">
+                    <div class="cert-check">✓</div>
+                    MID-Zertifizierung
+                </div>
+                <div class="cert-item">
+                    <div class="cert-check">✓</div>
+                    ENW 20 Prüflabor
+                </div>
+                <div class="cert-item">
+                    <div class="cert-check">✓</div>
+                    Smart Meter Rollout 2025
+                </div>
+            </div>
+            <a href="#kontakt" class="btn btn-white" style="font-size:13px;padding:10px 20px;">Beratung anfragen →</a>
+        </div>
+    </div>
+</div>
+
+<!-- ── INTRO QUOTE ───────────────────────────── -->
+<section class="intro" id="ueber">
+    <div class="container">
+        <div class="intro-inner">
+            <blockquote class="reveal">
+                „Solarenergie ist keine Zukunftstechnologie —
+                sie ist das gegenwärtige <em>Fundament</em>
+                der Energiewende."
+            </blockquote>
+            <div class="intro-content reveal">
+                <h3>Ganzheitlich denken. Zuverlässig umsetzen.</h3>
+                <p>
+                    PVI steht für Photovoltaik · Innovation · Investition. Als Hamburger Unternehmen
+                    planen, installieren und betreiben wir Solarenergie-Systeme — von der
+                    Einzelanlage bis zu komplexen Mieterstrom-Projekten.
+                </p>
+                <p>
+                    Was uns unterscheidet: Wir denken das System als Ganzes. PV-Anlage,
+                    Speicher, Wärmepumpe, Smart Meter und Ladeinfrastruktur greifen bei uns
+                    von Anfang an ineinander.
+                </p>
+                <a href="#kontakt" class="btn btn-outline btn-arrow">Unverbindlich beraten lassen</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── LEISTUNGEN ────────────────────────────── -->
+<section class="services" id="leistungen">
+    <div class="container">
+        <div class="section-header">
+            <span class="label-sm">Leistungsspektrum</span>
+            <h2 class="reveal">Alles aus einer Hand.</h2>
+            <p class="reveal">Sechs aufeinander abgestimmte Systeme — einzeln oder als integriertes Gesamtkonzept.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-item reveal">
+                <div class="service-num">01</div>
+                <div class="service-icon">🌤️</div>
+                <div class="service-name">PV-Anlage</div>
+                <span class="service-tag">Privat & Gewerbe</span>
+                <p class="service-desc">Photovoltaikanlagen für Eigenheime, Mehrfamilienhäuser und Gewerbeliegenschaften. Planung, Netzanmeldung, Montage und Inbetriebnahme.</p>
+                <a href="#kontakt" class="service-link">Anfragen <span>→</span></a>
+            </div>
+            <div class="service-item reveal">
+                <div class="service-num">02</div>
+                <div class="service-icon">♨️</div>
+                <div class="service-name">PVT-Hybrid</div>
+                <span class="service-tag">Strom + Wärme</span>
+                <p class="service-desc">Photovoltaisch-thermische Kollektoren erzeugen gleichzeitig Strom und Nutzwärme auf gleicher Dachfläche. Maximale Flächeneffizienz.</p>
+                <a href="#technologie" class="service-link">Mehr erfahren <span>→</span></a>
+            </div>
+            <div class="service-item reveal">
+                <div class="service-num">03</div>
+                <div class="service-icon">🏢</div>
+                <div class="service-name">Mieterstrom</div>
+                <span class="service-tag">§ 21 EEG</span>
+                <p class="service-desc">Direktversorgung von Mietern mit lokal erzeugtem Solarstrom. Rechtskonforme Abrechnung, Messstellenbetrieb und laufende Verwaltung.</p>
+                <a href="#kontakt" class="service-link">Anfragen <span>→</span></a>
+            </div>
+            <div class="service-item reveal">
+                <div class="service-num">04</div>
+                <div class="service-icon">⚡</div>
+                <div class="service-name">Wallbox & V2G</div>
+                <span class="service-tag">Bidirektional</span>
+                <p class="service-desc">Ladeinfrastruktur mit Vehicle-to-Grid-Funktion: Das Elektrofahrzeug wird zum integrierten Energiespeicher im Gesamtsystem.</p>
+                <a href="#kontakt" class="service-link">Anfragen <span>→</span></a>
+            </div>
+            <div class="service-item reveal">
+                <div class="service-num">05</div>
+                <div class="service-icon">📊</div>
+                <div class="service-name">Smart Meter</div>
+                <span class="service-tag">MID-zertifiziert</span>
+                <p class="service-desc">Gesetzlich geeichte Smart Meter für den Rollout 2025. Eigenes ENW 20 Prüflabor sichert Messpräzision und Rechtskonformität.</p>
+                <a href="#kontakt" class="service-link">Anfragen <span>→</span></a>
+            </div>
+            <div class="service-item reveal">
+                <div class="service-num">06</div>
+                <div class="service-icon">📋</div>
+                <div class="service-name">Förderberatung</div>
+                <span class="service-tag">KfW · BAFA · BEG</span>
+                <p class="service-desc">Vollständige Beantragung und Begleitung von Fördermitteln: KfW 270/442, BAFA-Zuschüsse, Bundesförderung Effiziente Gebäude.</p>
+                <a href="#kontakt" class="service-link">Anfragen <span>→</span></a>
+            </div>
+        </div>
+
+        <div class="services-cta reveal">
+            <a href="#kontakt" class="btn btn-primary btn-arrow">Jetzt kostenlos beraten lassen</a>
+            <a href="tel:+4940210919090" class="btn btn-outline">📞 040 21 09 19 09-0</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── PVT TECHNOLOGIE ───────────────────────── -->
+<section class="pvt" id="technologie" style="background:var(--bg-warm);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+        <div class="pvt-inner">
+            <div>
+                <span class="label-sm">Technologie</span>
+                <h2 class="reveal" style="margin-top:10px">PVT-Hybrid:<br>Strom <em style="font-style:italic;color:var(--amber)">und</em> Wärme.</h2>
+                <p>
+                    Herkömmliche Solarmodule erzeugen ausschließlich Strom. Ein Großteil
+                    der einfallenden Solarstrahlung wird dabei als Wärme ungenutzt abgegeben.
+                </p>
+                <p>
+                    Photovoltaisch-thermische Kollektoren kombinieren beides in einem Bauteil:
+                    Strom und Nutzwärme entstehen simultan — maximale Effizienz auf gleicher
+                    Dachfläche.
+                </p>
+                <ul class="pvt-benefits">
+                    <li>
+                        <span class="pvt-check">✓</span>
+                        <span>Strom <em>und</em> Wärme aus einem Kollektor — kein zusätzlicher Platzbedarf</span>
+                    </li>
+                    <li>
+                        <span class="pvt-check">✓</span>
+                        <span>Heizungsunterstützung und Warmwasserbereitung möglich</span>
+                    </li>
+                    <li>
+                        <span class="pvt-check">✓</span>
+                        <span>Ideal in Kombination mit Wärmepumpe, Speicher und V2G</span>
+                    </li>
+                    <li>
+                        <span class="pvt-check">✓</span>
+                        <span>Besonders effizient für Mehrfamilienhäuser und Gewerbe</span>
+                    </li>
+                </ul>
+                <a href="#kontakt" class="btn btn-primary btn-arrow">PVT-Beratung anfragen</a>
+            </div>
+
+            <!-- SVG Diagram -->
+            <div class="pvt-visual reveal">
+                <svg viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+                    <defs>
+                        <marker id="arrowG" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+                            <polygon points="0 0, 7 3.5, 0 7" fill="#1A3527"/>
+                        </marker>
+                        <marker id="arrowA" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+                            <polygon points="0 0, 7 3.5, 0 7" fill="#C07B0A"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Sun -->
+                    <circle cx="370" cy="54" r="34" fill="none" stroke="#C07B0A" stroke-width="2"/>
+                    <circle cx="370" cy="54" r="18" fill="#FDF4E6"/>
+                    <circle cx="370" cy="54" r="9" fill="#C07B0A" opacity="0.5"/>
+                    <!-- Sun rays -->
+                    <line x1="370" y1="10" x2="370" y2="22" stroke="#C07B0A" stroke-width="1.5"/>
+                    <line x1="370" y1="86" x2="370" y2="98" stroke="#C07B0A" stroke-width="1.5"/>
+                    <line x1="326" y1="54" x2="338" y2="54" stroke="#C07B0A" stroke-width="1.5"/>
+                    <line x1="402" y1="54" x2="414" y2="54" stroke="#C07B0A" stroke-width="1.5"/>
+                    <line x1="339" y1="23" x2="347" y2="31" stroke="#C07B0A" stroke-width="1.5"/>
+                    <line x1="401" y1="85" x2="393" y2="77" stroke="#C07B0A" stroke-width="1.5"/>
+
+                    <!-- Solar rays to panel -->
+                    <line x1="338" y1="70" x2="228" y2="100" stroke="#C07B0A" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrowA)"/>
+                    <line x1="345" y1="80" x2="190" y2="104" stroke="#C07B0A" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+
+                    <!-- PVT Panel -->
+                    <rect x="20" y="88" width="210" height="76" rx="4" fill="#EAF0EC" stroke="#1A3527" stroke-width="2"/>
+                    <!-- Panel cells -->
+                    <line x1="62" y1="88" x2="62" y2="164" stroke="#1A3527" stroke-width="0.75" opacity="0.4"/>
+                    <line x1="104" y1="88" x2="104" y2="164" stroke="#1A3527" stroke-width="0.75" opacity="0.4"/>
+                    <line x1="146" y1="88" x2="146" y2="164" stroke="#1A3527" stroke-width="0.75" opacity="0.4"/>
+                    <line x1="188" y1="88" x2="188" y2="164" stroke="#1A3527" stroke-width="0.75" opacity="0.4"/>
+                    <line x1="20" y1="126" x2="230" y2="126" stroke="#1A3527" stroke-width="0.75" opacity="0.4"/>
+                    <text x="125" y="112" font-family="DM Sans, sans-serif" font-size="11" fill="#1A3527" text-anchor="middle" font-weight="600">PVT-KOLLEKTOR</text>
+                    <text x="125" y="148" font-family="DM Sans, sans-serif" font-size="10" fill="#1A3527" text-anchor="middle" opacity="0.6">Strom + Wärme</text>
+
+                    <!-- STROM PATH (right branch) -->
+                    <text x="258" y="165" font-family="DM Sans, sans-serif" font-size="10" fill="#1A3527" font-weight="600" letter-spacing="1">STROM</text>
+                    <line x1="230" y1="118" x2="310" y2="118" stroke="#1A3527" stroke-width="2" marker-end="url(#arrowG)"/>
+                    <line x1="310" y1="118" x2="310" y2="196" stroke="#1A3527" stroke-width="2" marker-end="url(#arrowG)"/>
+                    <!-- Inverter box -->
+                    <rect x="270" y="196" width="80" height="44" rx="6" fill="#EAF0EC" stroke="#1A3527" stroke-width="1.5"/>
+                    <text x="310" y="214" font-family="DM Sans, sans-serif" font-size="9" fill="#1A3527" text-anchor="middle" font-weight="600">WECHSEL-</text>
+                    <text x="310" y="228" font-family="DM Sans, sans-serif" font-size="9" fill="#1A3527" text-anchor="middle" font-weight="600">RICHTER</text>
+
+                    <!-- WÄRME PATH (down) -->
+                    <text x="30" y="192" font-family="DM Sans, sans-serif" font-size="10" fill="#C07B0A" font-weight="600" letter-spacing="1">WÄRME</text>
+                    <line x1="125" y1="164" x2="125" y2="224" stroke="#C07B0A" stroke-width="2" marker-end="url(#arrowA)"/>
+                    <!-- Heat store -->
+                    <rect x="80" y="224" width="90" height="44" rx="6" fill="#FDF4E6" stroke="#C07B0A" stroke-width="1.5"/>
+                    <text x="125" y="242" font-family="DM Sans, sans-serif" font-size="9" fill="#C07B0A" text-anchor="middle" font-weight="600">WÄRME-</text>
+                    <text x="125" y="256" font-family="DM Sans, sans-serif" font-size="9" fill="#C07B0A" text-anchor="middle" font-weight="600">SPEICHER</text>
+
+                    <!-- Hausnetz output -->
+                    <line x1="310" y1="240" x2="310" y2="302" stroke="#1A3527" stroke-width="2" marker-end="url(#arrowG)"/>
+                    <rect x="255" y="302" width="110" height="44" rx="6" fill="#1A3527"/>
+                    <text x="310" y="320" font-family="DM Sans, sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">HAUSNETZ</text>
+                    <text x="310" y="336" font-family="DM Sans, sans-serif" font-size="9" fill="rgba(255,255,255,0.6)" text-anchor="middle">+ Einspeisung</text>
+
+                    <!-- Heizung output -->
+                    <line x1="125" y1="268" x2="125" y2="302" stroke="#C07B0A" stroke-width="2" marker-end="url(#arrowA)"/>
+                    <rect x="76" y="302" width="98" height="44" rx="6" fill="#C07B0A"/>
+                    <text x="125" y="320" font-family="DM Sans, sans-serif" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">HEIZUNG</text>
+                    <text x="125" y="336" font-family="DM Sans, sans-serif" font-size="9" fill="rgba(255,255,255,0.7)" text-anchor="middle">Warmwasser</text>
+
+                    <!-- V2G dashed -->
+                    <rect x="340" y="278" width="84" height="44" rx="6" fill="none" stroke="#1A3527" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.5"/>
+                    <text x="382" y="296" font-family="DM Sans, sans-serif" font-size="9" fill="#1A3527" text-anchor="middle" opacity="0.7">WALLBOX</text>
+                    <text x="382" y="310" font-family="DM Sans, sans-serif" font-size="9" fill="#1A3527" text-anchor="middle" opacity="0.7">V2G ⇌</text>
+                    <line x1="340" y1="300" x2="365" y2="300" stroke="#1A3527" stroke-width="1" stroke-dasharray="3 2" opacity="0.4"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── PROZESS ───────────────────────────────── -->
+<section class="process" id="prozess">
+    <div class="container">
+        <div class="section-header">
+            <span class="label-sm" style="color:rgba(255,255,255,0.45)">So läuft es ab</span>
+            <h2 class="reveal">Vom Erstgespräch<br>zur laufenden Anlage.</h2>
+            <p class="reveal">Fünf klare Schritte — Sie müssen sich um nichts kümmern.</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="process-step reveal">
+                <div class="step-num">1</div>
+                <div class="step-title">Erstgespräch</div>
+                <div class="step-desc">Kostenlos & unverbindlich. Wir klären Bedarf, Möglichkeiten und erste Kostenschätzung.</div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num">2</div>
+                <div class="step-title">Analyse & Planung</div>
+                <div class="step-desc">Vor-Ort-Begehung, Dachanalyse, Systemplanung und individuelles Angebot.</div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num">3</div>
+                <div class="step-title">Förderanträge</div>
+                <div class="step-desc">Wir beantragen alle verfügbaren Fördermittel — KfW, BAFA, BEG — vollständig für Sie.</div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num">4</div>
+                <div class="step-title">Installation</div>
+                <div class="step-desc">Montage, Netzanmeldung, Inbetriebnahme und Einweisung durch unser Team.</div>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-num">5</div>
+                <div class="step-title">Langzeitbetreuung</div>
+                <div class="step-desc">Monitoring, Wartung und Ansprechpartner — auch nach der Installation.</div>
+            </div>
+        </div>
+
+        <div class="process-cta reveal">
+            <a href="#kontakt" class="btn btn-white btn-arrow">Jetzt Erstgespräch vereinbaren</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── WARUM PVI ─────────────────────────────── -->
+<section class="why" id="vorteile">
+    <div class="container">
+        <div class="why-inner">
+            <div class="why-left">
+                <span class="label-sm">Warum PVI</span>
+                <h2 class="reveal" style="margin-top:10px">Was uns<br>unterscheidet.</h2>
+                <p>
+                    Solarenergie gibt es viele Male. Ein Partner, der das System als Ganzes denkt,
+                    Förderungen kennt und auch nach der Installation erreichbar ist — das ist seltener.
+                </p>
+                <a href="#kontakt" class="btn btn-primary btn-arrow">Gespräch vereinbaren</a>
+            </div>
+            <div class="why-right">
+                <div class="why-item reveal">
+                    <div class="why-num">01</div>
+                    <div>
+                        <h3>Ganzheitlich statt stückweise</h3>
+                        <p>PV-Anlage, Speicher, Wärmepumpe, Smart Meter und Ladeinfrastruktur greifen bei uns von Anfang an ineinander. Kein Flickenteppich — ein System.</p>
+                    </div>
+                </div>
+                <div class="why-item reveal">
+                    <div class="why-num">02</div>
+                    <div>
+                        <h3>Eigenes Prüflabor, eigene Kompetenz</h3>
+                        <p>Unser ENW 20 akkreditiertes Prüflabor und die MID-Zertifizierung sind kein Marketing — sie bedeuten, dass wir die Messtechnik selbst beherrschen.</p>
+                    </div>
+                </div>
+                <div class="why-item reveal">
+                    <div class="why-num">03</div>
+                    <div>
+                        <h3>Förderung als Standard, nicht als Extra</h3>
+                        <p>Wir kennen alle verfügbaren Programme und beantragen sie automatisch. Das ist für uns selbstverständlicher Teil jedes Projekts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FAQ ───────────────────────────────────── -->
+<section class="faq" id="faq">
+    <div class="container">
+        <div class="faq-grid">
+            <div class="faq-left">
+                <span class="label-sm">FAQ</span>
+                <h2 class="reveal" style="margin-top:10px">Häufige<br>Fragen.</h2>
+                <p>Alles Wichtige auf einen Blick. Bei weiteren Fragen rufen Sie uns einfach an.</p>
+                <a href="tel:+4940210919090" class="btn btn-outline btn-arrow" style="margin-top:8px">040 21 09 19 09-0</a>
+            </div>
+            <ul class="faq-list reveal">
+                <li class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        Was kostet eine Photovoltaikanlage?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-a">
+                        Die Kosten hängen von Größe, Ausrichtung und Systemkonfiguration ab. Wir erstellen nach einer kostenlosen Bedarfsanalyse ein individuelles Angebot. Über KfW- und BAFA-Förderung können die Nettokosten deutlich reduziert werden.
+                    </div>
+                </li>
+                <li class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        Welche Förderungen sind verfügbar?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-a">
+                        Für Photovoltaik stehen KfW 270 (Erneuerbare Energien Standard) und KfW 442 (Solarstrom für Elektroautos) zur Verfügung. Für PVT-Hybrid und Wärme greift die BAFA-Heizungsförderung sowie die Bundesförderung Effiziente Gebäude (BEG). Wir beantragen alle Programme für Sie.
+                    </div>
+                </li>
+                <li class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        Was ist PVT-Hybrid und lohnt es sich?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-a">
+                        PVT-Kollektoren erzeugen gleichzeitig Strom und Nutzwärme. Sie lohnen sich besonders dann, wenn ohnehin eine Solaranlage und eine Wärmepumpe oder Heizungsunterstützung gewünscht sind — auf gleicher Dachfläche ohne doppelten Platzbedarf.
+                    </div>
+                </li>
+                <li class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        Was ist Mieterstrom und für wen eignet es sich?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-a">
+                        Beim Mieterstrom nach §21 EEG werden Mieter direkt mit dem Solarstrom vom eigenen Dach versorgt. Das senkt die Energiekosten der Mieter und schafft zusätzlichen Ertrag für Eigentümer. Geeignet für Mehrfamilienhäuser mit mindestens zwei Mietparteien.
+                    </div>
+                </li>
+                <li class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        Wie lange dauert eine Installation?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-a">
+                        Eine Standard-Photovoltaikanlage ist in der Regel innerhalb von ein bis zwei Tagen montiert. Die Inbetriebnahme und Netzanmeldung kann je nach Netzbetreiber einige Wochen in Anspruch nehmen — wir koordinieren das vollständig für Sie.
+                    </div>
+                </li>
+                <li class="faq-item">
+                    <button class="faq-q" onclick="toggleFaq(this)">
+                        Was bedeutet der Smart Meter Rollout 2025?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-a">
+                        Ab 2025 sind Anlagenbetreiber in bestimmten Leistungsklassen gesetzlich verpflichtet, einen intelligenten Messstrom (Smart Meter) einzusetzen. PVI ist vollständig auf den Rollout vorbereitet: MID-zertifiziert, ENW 20 Prüflabor akkreditiert.
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA STRIP ─────────────────────────────── -->
+<section class="cta-strip">
+    <div class="container">
+        <div class="cta-strip-inner">
+            <div>
+                <h2>Bereit für Ihre<br>eigene Solaranlage?</h2>
+                <p>Kostenloses Erstgespräch, unverbindlich. Wir melden uns innerhalb von 24 Stunden — persönlich, nicht automatisiert.</p>
+            </div>
+            <div class="cta-strip-actions">
+                <a href="#kontakt" class="btn btn-white btn-arrow" style="justify-content:center">Jetzt anfragen</a>
+                <a href="tel:+4940210919090" class="btn btn-ghost" style="justify-content:center">📞 040 21 09 19 09-0</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── UNTERNEHMEN ───────────────────────────── -->
+<section class="company" id="unternehmen">
+    <div class="container">
+        <div class="company-inner">
+            <div>
+                <span class="label-sm">Unternehmen</span>
+                <h2 class="reveal" style="margin-top:10px">PVI GmbH<br>Hamburg.</h2>
+                <p>
+                    PVI steht für Photovoltaik · Innovation · Investition. Wir sind ein Hamburger
+                    Unternehmen, das ganzheitliche Solarenergie-Systeme plant, installiert und betreut —
+                    von der Einzelanlage bis zu komplexen gewerblichen Projekten.
+                </p>
+                <p>
+                    Was uns antreibt: die Überzeugung, dass Solarenergie nicht kompliziert sein muss.
+                    Deshalb übernehmen wir die gesamte Prozesskette — von der ersten Beratung über
+                    Förderanträge bis zum laufenden Betrieb.
+                </p>
+                <div class="register-table reveal">
+                    <div class="reg-row">
+                        <span class="reg-k">Firma</span>
+                        <span class="reg-v">PVI GmbH</span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-k">HRB</span>
+                        <span class="reg-v">167523 Hamburg</span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-k">Anschrift</span>
+                        <span class="reg-v">Zimmerstr. 43, 22085 Hamburg</span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-k">Telefon</span>
+                        <span class="reg-v"><a href="tel:+4940210919090">+49 40 21 09 19 09-0</a></span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-k">E-Mail</span>
+                        <span class="reg-v"><a href="mailto:projekte@pv-i.de">projekte@pv-i.de</a></span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <span class="label-sm" style="display:block;margin-bottom:20px">Team</span>
+                <ul class="team-list">
+                    <li class="team-item reveal">
+                        <div class="team-avatar">HB</div>
+                        <div>
+                            <div class="team-name">Helen Bannister</div>
+                            <div class="team-role">Geschäftsführerin</div>
+                        </div>
+                    </li>
+                    <li class="team-item reveal">
+                        <div class="team-avatar">MA</div>
+                        <div>
+                            <div class="team-name">Mohamad Alshurbaji</div>
+                            <div class="team-role">Technischer Leiter</div>
+                        </div>
+                    </li>
+                    <li class="team-item reveal">
+                        <div class="team-avatar">NM</div>
+                        <div>
+                            <div class="team-name">Nina Müller</div>
+                            <div class="team-role">Projektkoordination</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── KONTAKT ───────────────────────────────── -->
+<section class="contact" id="kontakt">
+    <div class="container">
+        <div class="contact-inner">
+            <div>
+                <span class="label-sm">Kontakt</span>
+                <h2 class="reveal" style="margin-top:10px">Sprechen Sie<br>mit uns.</h2>
+                <p class="contact-intro">
+                    Wir sind erreichbar für Fragen, Angebote und Erstberatungen.
+                    Kein Call-Center — Sie sprechen direkt mit unserem Team.
+                </p>
+                <div class="contact-data">
+                    <div class="contact-row reveal">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-row-label">Anschrift</div>
+                            <div class="contact-row-val">Zimmerstr. 43<br>22085 Hamburg</div>
+                        </div>
+                    </div>
+                    <div class="contact-row reveal">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-row-label">Telefon</div>
+                            <div class="contact-row-val">
+                                <a href="tel:+4940210919090">+49 40 21 09 19 09-0</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-row reveal">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <div class="contact-row-label">E-Mail</div>
+                            <div class="contact-row-val">
+                                <a href="mailto:projekte@pv-i.de">projekte@pv-i.de</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-card reveal">
+                <div class="contact-form-title">Projekt anfragen</div>
+                <form onsubmit="return false;">
+                    <div class="form-row">
+                        <label>Name</label>
+                        <input type="text" placeholder="Ihr Name">
+                    </div>
+                    <div class="form-row">
+                        <label>E-Mail</label>
+                        <input type="email" placeholder="ihre@email.de">
+                    </div>
+                    <div class="form-row">
+                        <label>Telefon</label>
+                        <input type="tel" placeholder="040 …">
+                    </div>
+                    <div class="form-row">
+                        <label>Ich interessiere mich für</label>
+                        <select>
+                            <option>PV-Anlage (Privat)</option>
+                            <option>PV-Anlage (Gewerbe)</option>
+                            <option>PVT-Hybrid (Strom + Wärme)</option>
+                            <option>Mieterstrom</option>
+                            <option>Wallbox / E-Mobilität</option>
+                            <option>Smart Meter</option>
+                            <option>Förderberatung</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label>Nachricht (optional)</label>
+                        <textarea placeholder="Kurze Projektbeschreibung …"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit btn-arrow">
+                        Anfrage senden
+                    </button>
+                    <p class="form-note">🔒 Keine Weitergabe Ihrer Daten. Keine automatisierten Antworten.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────── -->
+<footer>
+    <div class="container">
+        <div class="footer-top">
+            <div>
+                <a href="#" class="footer-logo">PVI<span>.</span></a>
+                <p class="footer-tagline">
+                    Photovoltaik · Innovation · Investition<br>
+                    Ganzheitliche Solarenergie-Systeme aus Hamburg.
+                </p>
+                <a href="tel:+4940210919090" class="footer-contact-link">📞 +49 40 21 09 19 09-0</a>
+                <a href="mailto:projekte@pv-i.de" class="footer-contact-link">✉ projekte@pv-i.de</a>
+                <a href="#" class="footer-contact-link">📍 Zimmerstr. 43, 22085 Hamburg</a>
+            </div>
+            <div>
+                <div class="footer-col-title">Leistungen</div>
+                <ul class="footer-links">
+                    <li><a href="#leistungen">PV-Anlagen</a></li>
+                    <li><a href="#technologie">PVT-Hybrid</a></li>
+                    <li><a href="#leistungen">Mieterstrom</a></li>
+                    <li><a href="#leistungen">Wallbox & V2G</a></li>
+                    <li><a href="#leistungen">Smart Meter</a></li>
+                    <li><a href="#leistungen">Förderberatung</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Unternehmen</div>
+                <ul class="footer-links">
+                    <li><a href="#unternehmen">Über PVI</a></li>
+                    <li><a href="#prozess">Ablauf</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-copy">© 2025 PVI GmbH · HRB 167523 Hamburg</span>
+            <span class="footer-copy">DGS-zertifiziert · MID-zertifiziert · ENW 20 Prüflabor</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // FAQ accordion
+    function toggleFaq(btn) {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const section = el.closest('section, div.cert-bar');
+                const siblings = section ? Array.from(section.querySelectorAll('.reveal')) : [el];
+                const idx = siblings.indexOf(el);
+                setTimeout(() => el.classList.add('visible'), idx * 100);
+                observer.unobserve(el);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Sticky nav shadow on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+        nav.style.boxShadow = window.scrollY > 20
+            ? '0 2px 20px rgba(26,53,39,0.08)'
+            : 'none';
+    }, { passive: true });
+</script>
+</body>
+</html>
